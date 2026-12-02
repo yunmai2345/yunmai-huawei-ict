@@ -19,8 +19,8 @@
 - 许可证：MIT
 - CodeArts 实际操作截图：已归档并脱敏；精确任务/构建/部署编号仍需补录
 
-提交 ZIP、SHA-256、文件清单和最终检查表由 `python scripts\build_submission.py` 与
-`python scripts\fresh_environment_check.py` 生成到 `dist/`。Git 推送和比赛平台提交
+提交 ZIP、SHA-256、文件清单和最终检查表由 `python scripts/build_submission.py` 与
+`python scripts/fresh_environment_check.py` 生成到 `dist/`。Git 推送和比赛平台提交
 需要人工确认账号、远端与授权。
 
 云端验收证据见
@@ -91,7 +91,7 @@ RDS/Redis，故障遥测和恢复动作仍为合成/模拟数据。健康响应�
 - 默认执行模式为 `s0_offline`，只使用本地 SQLite、内存缓存和离线 Mock Transport。
 - 新增 `ExecutionMode`、`CapabilityManifest` 和启动前 `preflight`；响应头与健康接口从实际能力生成。
 - 新增 `EvidenceCollector`、`EvidenceTransport` 协议及 `OfflineMockTransport`，四类证据先清洗、脱敏和校验，再写入通用证据集合表。
-- 启动不再自动建表：管理员通过 `python scripts\migrate.py` 显式迁移，应用启动只校验 schema `004`。
+- 启动不再自动建表：管理员通过 `python scripts/migrate.py` 显式迁移，应用启动只校验 schema `004`。
 - 可绕过独立验证的旧 `/api/incidents/{incident_id}/recoveries` HTTP 路由已废弃并返回 `410`。
 - 新增仅用于边界验证的非生产 Header 身份/角色桩和统一 API 限流桩，不构成 IAM、SSO、签名审批或生产鉴权。
 - 当前仍不连接真实 RDS/Redis/CES/LTS/AOM/CTS，不调用 MaaS，不创建资源，费用为 `¥0`。
@@ -135,21 +135,18 @@ RDS/Redis，故障遥测和恢复动作仍为合成/模拟数据。健康响应�
 
 ## 快速运行
 
-```powershell
-python scripts\migrate.py --config config.example.yaml
-python scripts\run_tests.py
-python backend\main.py --config config.example.yaml
+```bash
+python scripts/migrate.py --config config.example.yaml
+python scripts/run_tests.py
+python backend/main.py --config config.example.yaml
 ```
 
 浏览器访问 <http://127.0.0.1:8080>，健康接口为 <http://127.0.0.1:8080/api/health>。
 
 控制台可分别选择两类故障，按 01 → 06 逐步演示，或点击“一键完成完整演示”。命令行也可直接完成两类故障的闭环：
 
-```powershell
-python scripts\demo_recovery.py `
-  --scenario both `
-  --verification-profile normal `
-  --output evidence\step03-demo-runs.json
+```bash
+python scripts/demo_recovery.py --scenario both --verification-profile normal --output evidence/step03-demo-runs.json
 ```
 
 ## 主要 API
@@ -192,8 +189,8 @@ python scripts\demo_recovery.py `
 .\scripts\reset-and-inject.ps1 -Scenario rds-slow-query
 
 # 跨平台等价命令
-python scripts\simulate_fault.py reset-and-inject --scenario rds-slow-query
-python scripts\simulate_fault.py reset
+python scripts/simulate_fault.py reset-and-inject --scenario rds-slow-query
+python scripts/simulate_fault.py reset
 ```
 
 注入固定编号便于重复实验：
@@ -216,7 +213,7 @@ YUNMAI_CACHE_DRIVER=memory
 
 诊断、处置、证据、审批和演练通过 `Database` 协议写入 SQLite；配置 `YUNMAI_DB_DRIVER=mysql` 并安装 `requirements-real.txt` 后，同一业务层改为写 RDS/MySQL。
 
-首次运行或升级 schema 时，先运行 `python scripts\migrate.py`。当前 schema 为
+首次运行或升级 schema 时，先运行 `python scripts/migrate.py`。当前 schema 为
 `005`；应用启动只校验 schema 版本、关键表和关键字段，不会自动申请 DDL 权限；
 校验失败会直接拒绝启动。
 
@@ -224,9 +221,9 @@ YUNMAI_CACHE_DRIVER=memory
 
 ## 测试与构建
 
-```powershell
-python scripts\run_tests.py
-python scripts\build.py
+```bash
+python scripts/run_tests.py
+python scripts/build.py
 ```
 
 第 3 步本地验收覆盖两套场景、四类证据、状态机、审批冲突/过期、低置信度复核、dry-run、幂等重试、正向恢复、验证失败回滚、缓存状态回读与 HTTP API。最终数量和构建号记录在 `evidence/step03-local-recovery.md` 和 `dist/build-report.json`。
@@ -235,8 +232,8 @@ python scripts\build.py
 部分失败、真实 Transport 骨架和 HTTP 认证边界测试，共 `71/71` 项通过。
 无头浏览器检查命令：
 
-```powershell
-python scripts\headless_ui_check.py --base-url http://127.0.0.1:8080
+```bash
+python scripts/headless_ui_check.py --base-url http://127.0.0.1:8080
 ```
 
 ## 目录
