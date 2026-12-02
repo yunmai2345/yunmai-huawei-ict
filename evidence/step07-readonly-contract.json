@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-11-18T10:46:26.433298Z",
+  "contract_only": true,
+  "default_execution_mode": "S0-offline",
+  "default_data_fidelity": "offline_synthetic",
+  "default_network_read_enabled": false,
+  "default_real_actions_enabled": false,
+  "real_cloud_calls": 0,
+  "maas_calls": 0,
+  "real_actions_executed": 0,
+  "cloud_resources_created": false,
+  "estimated_cost_cny": 0,
+  "tests": {
+    "run": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "suite": "test_step07_readonly"
+}

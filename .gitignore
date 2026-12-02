@@ -1,0 +1,50 @@
+# Local runtime state
+.env
+.venv/
+.cache/
+tmp/
+__pycache__/
+*.py[cod]
+data/
+dist/
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local logs and transient evidence captures
+*.log
+evidence/raw/*
+!evidence/raw/.gitkeep
+config/read-only-allowlist.local.json
+
+# Tests, local databases and release work products
+.pytest_cache/
+.coverage
+htmlcov/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.lcov
+*.pptx.inspect.ndjson
+
+# Local environment material that must never be published
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+cookies.txt
+credentials.json
+
+# Terraform local cache, state and secret variable files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+

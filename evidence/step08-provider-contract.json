@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-11-18T10:54:50.526917Z",
+  "contract_only": true,
+  "provider_fixture_only": true,
+  "provider_fixture_live_verified": false,
+  "provider_contract_revision": "fixture-v1",
+  "provider_fixture_sha256": "a4d9cd4f50e4e4ad62f6b1bdaede154bdb0ef6874670bcc05a562005fb860742",
+  "build": {
+    "build_id": "20261118T105407Z",
+    "status": "passed",
+    "compileall": true,
+    "tests_exit_code": 0,
+    "source_fingerprint": "df7d78f39ffe352451d90b890a8c17e8e1e71cd8adef211e8e10884aa5bd186f"
+  },
+  "endpoint_registry": {
+    "schema_version": "1",
+    "contract_revision": "fixture-v1",
+    "live_verified": false,
+    "region": "{region}",
+    "endpoints": [
+      {
+        "source_kind": "aom_trace",
+        "endpoint_id": "aom-apm-spans-v1",
+        "origin": "https://aom.{region}.myhuaweicloud.com",
+        "method": "GET",
+        "path_template": "/v1/{project_id}/apm/apps/{app_id}/spans",
+        "contract_revision": "fixture-v1",
+        "live_verified": false
+      },
+      {
+        "source_kind": "ces_metric",
+        "endpoint_id": "ces-metric-data-v1",
+        "origin": "https://ces.{region}.myhuaweicloud.com",
+        "method": "GET",
+        "path_template": "/v1/{project_id}/metric-data",
+        "contract_revision": "fixture-v1",
+        "live_verified": false
+      },
+      {
+        "source_kind": "cts_change",
+        "endpoint_id": "cts-trace-list-v3",
+        "origin": "https://cts.{region}.myhuaweicloud.com",
+        "method": "GET",
+        "path_template": "/v3/{project_id}/traces/{tracker_id}",
+        "contract_revision": "fixture-v1",
+        "live_verified": false
+      },
+      {
+        "source_kind": "lts_log",
+        "endpoint_id": "lts-log-query-v2",
+        "origin": "https://lts.{region}.myhuaweicloud.com",
+        "method": "POST",
+        "path_template": "/v2/{project_id}/lts/groups/{log_group_id}/streams/{stream_id}/logs/query",
+        "contract_revision": "fixture-v1",
+        "live_verified": false
+      }
+    ]
+  },
+  "default_execution_mode": "S0-offline",
+  "default_data_fidelity": "offline_synthetic",
+  "default_network_read_enabled": false,
+  "default_real_actions_enabled": false,
+  "default_client_factory": {
+    "factory_id": "real-readonly-client-factory/v1",
+    "registered_kinds": [],
+    "default_closed": true,
+    "automatic_network_calls": 0
+  },
+  "real_cloud_calls": 0,
+  "maas_calls": 0,
+  "real_actions_executed": 0,
+  "cloud_resources_created": false,
+  "estimated_cost_cny": 0,
+  "tests": {
+    "run": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "suite": "test_step08_provider_contracts"
+}

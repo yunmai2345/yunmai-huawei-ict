@@ -1,0 +1,82 @@
+{
+  "schema_version": "1",
+  "fixture_only": true,
+  "live_verified": false,
+  "description": "Synthetic provider responses for the offline Step 8 read-only mapping contract. These are not cloud observations.",
+  "sources": {
+    "ces_metric": {
+      "provider_request_id": "fixture-ces-request-1",
+      "records": [
+        {
+          "metric_id": "fixture-ces-metric-1",
+          "timestamp": 1763452800000,
+          "namespace": "SYS.ECS",
+          "metric_name": "cpu_util",
+          "value": 64.2,
+          "unit": "%",
+          "aggregation": "avg",
+          "dimensions": [
+            {
+              "name": "instance_id",
+              "value": "fixture-instance-1"
+            }
+          ]
+        }
+      ],
+      "next_cursor": "fixture-ces-next"
+    },
+    "lts_log": {
+      "provider_request_id": "fixture-lts-request-1",
+      "records": [
+        {
+          "log_id": "fixture-lts-log-1",
+          "timestamp": "2026-11-18T08:01:00Z",
+          "level": "ERROR",
+          "logger": "fixture-api",
+          "message": "upstream timeout password=fixture-secret",
+          "error_code": "TIMEOUT",
+          "trace_id": "fixture-trace-1",
+          "release": "v-fixture",
+          "labels": {
+            "pod": "fixture-pod"
+          }
+        }
+      ],
+      "next_cursor": null
+    },
+    "aom_trace": {
+      "provider_request_id": "fixture-aom-request-1",
+      "records": [
+        {
+          "trace_id": "fixture-trace-1",
+          "span_id": "fixture-span-1",
+          "parent_span_id": "",
+          "name": "GET /fixture",
+          "start_time": 1763452860000,
+          "status": "ERROR",
+          "duration_ms": 1200,
+          "attributes": {
+            "http.status_code": 503
+          }
+        }
+      ],
+      "next_token": null
+    },
+    "cts_change": {
+      "provider_request_id": "fixture-cts-request-1",
+      "records": [
+        {
+          "change_id": "fixture-change-1",
+          "time": "2026-11-18T08:02:00Z",
+          "change_type": "APP_RELEASE",
+          "resource": "fixture-app",
+          "before_version": "v1",
+          "after_version": "v2",
+          "operator": "fixture-ci",
+          "ticket": "CHG-FIXTURE-001"
+        }
+      ],
+      "next_marker": null
+    }
+  }
+}

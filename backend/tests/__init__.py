@@ -1,0 +1,2 @@
+"""Yunmai offline test suite."""
+

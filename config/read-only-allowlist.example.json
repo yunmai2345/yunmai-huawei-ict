@@ -1,0 +1,11 @@
+{
+  "schema_version": "1",
+  "project_id": "",
+  "region": "",
+  "resources": [],
+  "notes": [
+    "This checked-in example intentionally contains no cloud resource identifiers.",
+    "Copy it to config/read-only-allowlist.local.json and add only explicitly authorized resources.",
+    "Never put credentials or secrets in this file."
+  ]
+}

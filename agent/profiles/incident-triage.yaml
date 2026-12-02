@@ -1,0 +1,33 @@
+name: incident-triage
+mode: s0_offline_read_only_diagnosis
+default_adapter: deterministic-mock
+identity_mode: offline_simulated_non_production
+network_calls: 0
+model:
+  provider: huawei-maas-gated-future
+  enabled: false
+  id: deepseek-v4.1-flash
+tools:
+  allow:
+    - read_incident
+    - read_rds_metrics
+    - read_rds_error_logs
+    - read_application_metrics
+    - write_diagnosis_summary
+    - write_redacted_evidence
+  deny:
+    - execute_sql_write
+    - modify_rds_parameter
+    - restart_rds
+    - failover_rds
+    - delete_resource
+    - read_secret
+limits:
+  max_tool_calls: 12
+  max_evidence_items: 20
+  max_runtime_seconds: 120
+outputs:
+  require_evidence_ids: true
+  require_confidence: true
+  require_human_approval_for_recovery: true
+

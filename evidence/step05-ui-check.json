@@ -1,0 +1,79 @@
+{
+  "generated_at": "2026-11-18T10:20:00Z",
+  "base_url": "http://127.0.0.1:18765",
+  "execution_mode": "S0-offline",
+  "simulation_only": true,
+  "maas_calls": 0,
+  "real_actions_executed": 0,
+  "cloud_resources_created": false,
+  "estimated_cost_cny": 0,
+  "checks": {
+    "scenario_cards": true,
+    "simulation_banner": true,
+    "agent_nodes": true,
+    "agent_completed": true,
+    "four_evidence_cards": true,
+    "top_three_causes": true,
+    "remediation_risks": true,
+    "timeline_populated": true,
+    "normal_recovery_resolved": true,
+    "rollback_visible": true,
+    "approval_visible": true,
+    "drill_visible": true,
+    "desktop_no_horizontal_overflow": true,
+    "mobile_no_horizontal_overflow": true,
+    "mobile_single_column_scenarios": true,
+    "mobile_single_column_agents": true,
+    "mobile_simulation_banner": true,
+    "mobile_touch_targets": true,
+    "no_browser_exceptions": true
+  },
+  "desktop": {
+    "title": "云脉 · S0 离线故障驾驶舱",
+    "scenarioCards": 2,
+    "banner": "SIMULATED DATA\n本页面全部故障、证据和恢复结果均为本地合成数据；未连接真实云资源，未调用 MaaS。\nREAL ACTIONS 0",
+    "agentNodes": 6,
+    "completedAgents": 6,
+    "readyEvidence": 4,
+    "candidates": 3,
+    "risks": 3,
+    "timelineItems": 14,
+    "planStatus": "ROLLED BACK",
+    "approvalStatus": "APPROVED",
+    "drillStatus": "ROLLED BACK",
+    "incidentStatus": "ROLLED BACK",
+    "notice": "独立验证失败，已恢复演练前模拟快照，事件已 rolled_back。",
+    "horizontalOverflow": false,
+    "viewport": [
+      1440,
+      1200
+    ]
+  },
+  "normal_recovery": {
+    "planStatus": "EXECUTED",
+    "drillStatus": "VERIFIED",
+    "incidentStatus": "RESOLVED",
+    "timelineItems": 14
+  },
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "scenarioColumns": "358px",
+    "agentColumns": "358px",
+    "evidenceColumns": "358px",
+    "horizontalOverflow": false,
+    "bodyWidth": 390,
+    "simulationBannerVisible": true,
+    "minTouchTarget": 46
+  },
+  "browser_exceptions": [],
+  "screenshots": {
+    "initial": "evidence\\step05-cockpit-initial.png",
+    "resolved": "evidence\\step05-cockpit-resolved.png",
+    "rolled_back": "evidence\\step05-cockpit-rolled-back.png",
+    "mobile": "evidence\\step05-cockpit-mobile.png"
+  },
+  "passed": true
+}

@@ -1,0 +1,4 @@
+# Only install when the real-cloud gate is explicitly approved.
+pymysql>=1.1,<2
+redis>=5,<7
+

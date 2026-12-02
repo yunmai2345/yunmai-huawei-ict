@@ -1,0 +1,48 @@
+app:
+  environment: demo
+  host: 127.0.0.1
+  port: 8080
+  execution_mode: s0_offline
+  allow_real_reads: false
+  allow_real_writes: false
+  real_read_authorization_ref: ""
+  real_read_identity_mode: none
+  real_read_credential_ref: ""
+  real_read_policy_path: ./config/read-only-allowlist.example.json
+  real_read_max_window_minutes: 60
+  real_read_max_pages_per_source: 5
+  real_read_max_records_per_source: 500
+  real_read_max_bytes_per_source: 1048576
+  real_read_max_response_bytes: 262144
+  real_read_max_requests: 20
+  real_read_timeout_seconds: 10
+  real_read_max_retries: 1
+  auth_mode: header_stub_non_production
+  http_rate_limit_per_minute: 600
+database:
+  driver: sqlite
+  sqlite_path: ./data/yunmai.db
+  host: ""
+  port: 3306
+  name: yunmai
+  user: yunmai_app
+cache:
+  driver: memory
+  redis_url: redis://127.0.0.1:6379/0
+  key_prefix: yunmai
+maas:
+  enabled: false
+  budget_confirmed: false
+  authorization_ref: ""
+  base_url: https://api.modelarts-maas.com/openai/v1
+  model: deepseek-v4.1-flash
+  timeout_seconds: 30
+  max_tokens: 256
+agent:
+  mode: read_only_diagnosis
+  require_human_approval: true
+  min_confidence: 0.75
+telemetry:
+  redact_secrets: true
+  evidence_max_bytes: 1048576
+

@@ -1,0 +1,107 @@
+{
+  "generated_at": "2026-11-24T12:44:32Z",
+  "base_url": "http://121.36.70.93:8080",
+  "page_http_status": 200,
+  "health_http_status": 200,
+  "checks": {
+    "page_http_200": true,
+    "page_has_simulation_label": true,
+    "health_http_200": true,
+    "health_status_healthy": true,
+    "database_driver_mysql": true,
+    "cache_driver_redis": true,
+    "database_read_write": true,
+    "cache_read_write": true,
+    "schema_005": true,
+    "maas_disabled": true,
+    "maas_network_disabled": true,
+    "real_actions_disabled": true,
+    "execution_mode_header": true
+  },
+  "health": {
+    "status": "healthy",
+    "timestamp": "2026-11-24T12:44:37.619909Z",
+    "runtime": {
+      "environment": "demo",
+      "offline": false,
+      "execution_mode": "s0_offline",
+      "allow_real_reads": false,
+      "allow_real_writes": false,
+      "auth_mode": "header_stub_non_production",
+      "database_driver": "mysql",
+      "cache_driver": "redis",
+      "maas_enabled": false,
+      "agent_mode": "read_only_diagnosis",
+      "identity_mode": "offline_simulated_non_production",
+      "production_identity": false
+    },
+    "capabilities": {
+      "requested_mode": "s0_offline",
+      "effective_mode": "s0_offline",
+      "ready": true,
+      "simulation_only": true,
+      "data_fidelity": "offline_synthetic",
+      "evidence_transport": "offline_mock_transport",
+      "network_read_enabled": false,
+      "maas_network_enabled": false,
+      "real_actions_enabled": false,
+      "cloud_resources_created": false,
+      "identity_mode": "offline_simulated_non_production",
+      "auth_mode": "header_stub_non_production",
+      "authenticated": false,
+      "production_identity": false,
+      "authentication_production_ready": false,
+      "estimated_cost_cny": 0,
+      "blockers": [],
+      "read_scope": {},
+      "display_mode": "S0-offline",
+      "cloud_resources_allowed": false,
+      "supported_modes": [
+        "s0_offline",
+        "s1_readonly",
+        "s2_controlled"
+      ]
+    },
+    "checks": {
+      "database": {
+        "ok": true,
+        "driver": "mysql",
+        "read_write": true
+      },
+      "schema": {
+        "ok": true,
+        "driver": "mysql",
+        "required_version": "005",
+        "schema_version": "005",
+        "missing_tables": [],
+        "missing_versions": [],
+        "missing_columns": [],
+        "error": null
+      },
+      "cache": {
+        "ok": true,
+        "driver": "redis",
+        "read_write": true
+      },
+      "maas": {
+        "ok": false,
+        "gated": true,
+        "model": "deepseek-v4.1-flash",
+        "missing_gates": [
+          "YUNMAI_MAAS_ENABLED",
+          "YUNMAI_MAAS_BUDGET_CONFIRMED",
+          "YUNMAI_MAAS_AUTHORIZATION_REF",
+          "YUNMAI_MAAS_API_KEY"
+        ],
+        "network_call": false,
+        "capability_locked": true
+      }
+    }
+  },
+  "passed": true,
+  "notes": [
+    "The page and recovery actions remain simulated.",
+    "RDS and Redis persistence are real in cloud deployment mode.",
+    "This report contains no credentials."
+  ]
+}

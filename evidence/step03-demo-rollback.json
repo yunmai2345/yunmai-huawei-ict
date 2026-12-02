@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-11-18T10:03:44Z",
+  "verification_profile": "residual_anomaly",
+  "database_driver": "sqlite",
+  "cache_driver": "memory",
+  "results": [
+    {
+      "scenario_id": "rds-slow-query",
+      "injection_id": "DEMO-RDS-SLOW-QUERY-20261118100344371976",
+      "run_id": "63584502-94ef-4122-ad8a-8159947c8fe3",
+      "plan_id": "7f24a75d-bf57-418f-9d45-3a7a3e55fad1",
+      "incident_id": "68c352f6-171c-45e6-bd75-45ee13cd71bd",
+      "approval_id": "60d83c19-119b-40e4-a8ad-a75787df472f",
+      "diagnosis_confidence": 0.98,
+      "evidence_kinds": [
+        "AOM_TRACE",
+        "CES_METRIC",
+        "CTS_CHANGE",
+        "LTS_LOG"
+      ],
+      "dry_run_status": "dry_run_failed",
+      "execution_status": "rolled_back",
+      "verification_passed": false,
+      "incident_status": "rolled_back",
+      "state_transitions": [
+        [
+          "open",
+          "diagnosing"
+        ],
+        [
+          "diagnosing",
+          "awaiting_approval"
+        ],
+        [
+          "awaiting_approval",
+          "recovering"
+        ],
+        [
+          "recovering",
+          "rolled_back"
+        ]
+      ],
+      "maas_called": false,
+      "real_actions_executed": 0,
+      "cloud_resources_created": false,
+      "estimated_cost_cny": 0
+    }
+  ]
+}

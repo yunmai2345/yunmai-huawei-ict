@@ -1,0 +1,12 @@
+{
+  "name": "yunmai-demo",
+  "private": true,
+  "version": "1.0.0-rc.1",
+  "description": "Yunmai zero-cost demo build and test entrypoints",
+  "scripts": {
+    "start": "python backend/main.py --config config.example.yaml",
+    "test": "python scripts/run_tests.py",
+    "build": "python scripts/build.py"
+  }
+}
+

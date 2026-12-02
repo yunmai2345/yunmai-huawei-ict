@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-11-18T10:03:41Z",
+  "verification_profile": "normal",
+  "database_driver": "sqlite",
+  "cache_driver": "memory",
+  "results": [
+    {
+      "scenario_id": "app-release-regression",
+      "injection_id": "DEMO-APP-RELEASE-REGRESSION-20261118100340868881",
+      "run_id": "f72c0ce2-3a6b-4ea6-b651-a16a76d426c7",
+      "plan_id": "812e8642-a367-4245-b7ec-7b91fa450ef7",
+      "incident_id": "5f456728-b6ab-4846-a4e1-ae2fd6daa5f7",
+      "approval_id": "f93a6cf5-a040-4e5c-b0a9-8eae37c7e5e7",
+      "diagnosis_confidence": 0.98,
+      "evidence_kinds": [
+        "AOM_TRACE",
+        "CES_METRIC",
+        "CTS_CHANGE",
+        "LTS_LOG"
+      ],
+      "dry_run_status": "dry_run_passed",
+      "execution_status": "verified",
+      "verification_passed": true,
+      "incident_status": "resolved",
+      "state_transitions": [
+        [
+          "open",
+          "diagnosing"
+        ],
+        [
+          "diagnosing",
+          "awaiting_approval"
+        ],
+        [
+          "awaiting_approval",
+          "recovering"
+        ],
+        [
+          "recovering",
+          "resolved"
+        ]
+      ],
+      "maas_called": false,
+      "real_actions_executed": 0,
+      "cloud_resources_created": false,
+      "estimated_cost_cny": 0
+    },
+    {
+      "scenario_id": "rds-slow-query",
+      "injection_id": "DEMO-RDS-SLOW-QUERY-20261118100341229232",
+      "run_id": "85cdabc6-1d2a-47f3-a60d-111b89ea867f",
+      "plan_id": "8461ef5f-1cad-47e5-8511-ec0751acdff5",
+      "incident_id": "46009102-30a8-4253-936d-6cfe861ef801",
+      "approval_id": "6648a2ff-fe33-4cf4-984e-b0166988df4a",
+      "diagnosis_confidence": 0.98,
+      "evidence_kinds": [
+        "AOM_TRACE",
+        "CES_METRIC",
+        "CTS_CHANGE",
+        "LTS_LOG"
+      ],
+      "dry_run_status": "dry_run_passed",
+      "execution_status": "verified",
+      "verification_passed": true,
+      "incident_status": "resolved",
+      "state_transitions": [
+        [
+          "open",
+          "diagnosing"
+        ],
+        [
+          "diagnosing",
+          "awaiting_approval"
+        ],
+        [
+          "awaiting_approval",
+          "recovering"
+        ],
+        [
+          "recovering",
+          "resolved"
+        ]
+      ],
+      "maas_called": false,
+      "real_actions_executed": 0,
+      "cloud_resources_created": false,
+      "estimated_cost_cny": 0
+    }
+  ]
+}

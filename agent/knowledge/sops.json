@@ -1,0 +1,71 @@
+{
+  "schema_version": "1",
+  "production_use_allowed": false,
+  "description": "云脉 S0 离线示例知识库；所有操作仅用于模拟演练。",
+  "items": [
+    {
+      "id": "SOP-APP-PREFETCH-OOM",
+      "title": "应用发布后无界预取、资源增长与 OOM 回退",
+      "scenario_id": "app-release-regression",
+      "tags": [
+        "APP_RELEASE",
+        "container_restart",
+        "heap_growth",
+        "OOM_KILLED",
+        "APP_CALL_TIMEOUT",
+        "inventory-client"
+      ],
+      "first_checks": [
+        "确认 CTS 发布版本与 OOM 时间窗口一致",
+        "确认 CPU、堆内存和容器重启是否持续上升",
+        "确认 AOM 错误调用链指向同一应用依赖"
+      ],
+      "safe_actions": [
+        "停止继续放量并关闭模拟预取开关",
+        "人工审批后回退到已验收版本",
+        "临时降低入口流量以保护上游依赖"
+      ],
+      "rollback": [
+        "恢复演练前模拟版本与开关快照",
+        "若验证失败，保持冻结放量并转人工处置"
+      ],
+      "verification": [
+        "CPU 与内存回落到门槛以下",
+        "连续两个时间点无新增容器重启",
+        "超时率和 P95 延迟恢复正常"
+      ]
+    },
+    {
+      "id": "SOP-RDS-SLOW-QUERY-POOL",
+      "title": "RDS 慢 SQL 与连接池耗尽",
+      "scenario_id": "rds-slow-query",
+      "tags": [
+        "APP_RELEASE",
+        "SLOW_SQL",
+        "POOL_TIMEOUT",
+        "HTTP_503",
+        "rds_slow_query_count",
+        "rds_active_connections"
+      ],
+      "first_checks": [
+        "确认慢 SQL 与发布版本、日志和数据库指标时间窗口一致",
+        "确认应用 CPU 和内存没有同步泄漏曲线",
+        "检查活动连接数、连接池上限和 SQL 执行计划"
+      ],
+      "safe_actions": [
+        "关闭模拟新检索入口并冻结继续放量",
+        "人工审批后回退应用版本",
+        "在维护窗口内评估联合索引，不自动执行 DDL"
+      ],
+      "rollback": [
+        "恢复演练前模拟版本与检索入口状态",
+        "若验证失败，停止放量并保留现场证据"
+      ],
+      "verification": [
+        "慢查询、数据库 P95 和连接占用回落",
+        "HTTP 错误率低于恢复门槛",
+        "连续两个时间点没有新的连接池超时"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[project]
+name = "yunmai"
+version = "1.0.0rc1"
+description = "Zero-cost offline skeleton for database incident diagnosis and controlled recovery"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.ruff]
+line-length = 100
+
