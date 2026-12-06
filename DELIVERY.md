@@ -53,4 +53,4 @@ python scripts/run_tests.py
 ## 五、两个提醒
 
 1. **Demo 链接暂时不要填进比赛平台表单**，点开会超时；等安全组放行后再填。
-2. PPT 请用 90,953 字节的 cloud 版（`yunmai-huawei-ict-pomotion-cloud-20261124.pptx`），包内另有旧版，勿混用。
+2. PPT 请用 90,953 字节的 cloud 版（`yunmai-huawei-ict-promotion-cloud-20261124.pptx`），包内另有旧版，勿混用。
